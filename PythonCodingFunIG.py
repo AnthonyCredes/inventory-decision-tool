@@ -75,55 +75,60 @@ def export_recommendations(output_path, order_recommendations):
 
 #------------------------------------------------------------------------------------------
 
-
-inventory_path = Path(__file__).parent / "inventory.csv"
-products = load_inventory(inventory_path)
+def main():
 
 
-total_order_units = 0
-total_order_costs = 0
 
-total_budget = 15.75
-
-# Calculate suggested orders, total units, and total costs
-
-order_recommendations = []
-for product in products:
-    suggested_order = calculate_order(product["current_stock"], product["target_stock"])
-    if suggested_order > 0:
-        print(f"Suggested Order for {product['name']}, {suggested_order} units")
-        total_order_units += suggested_order
-        total_order_costs += suggested_order * product["unit_cost"]
-        calculated_recommendations = {
-            "name" : product['name'],
-            "suggested_order" : suggested_order,
-            "order_cost" : suggested_order * product["unit_cost"]
-        }
-        order_recommendations.append(calculated_recommendations)
+    inventory_path = Path(__file__).parent / "inventory.csv"
+    products = load_inventory(inventory_path)
 
 
+    total_order_units = 0
+    total_order_costs = 0
+
+    total_budget = 15.75
+
+    # Calculate suggested orders, total units, and total costs
+
+    order_recommendations = []
+    for product in products:
+        suggested_order = calculate_order(product["current_stock"], product["target_stock"])
+        if suggested_order > 0:
+            print(f"Suggested Order for {product['name']}, {suggested_order} units")
+            total_order_units += suggested_order
+            total_order_costs += suggested_order * product["unit_cost"]
+            calculated_recommendations = {
+                "name" : product['name'],
+                "suggested_order" : suggested_order,
+                "order_cost" : suggested_order * product["unit_cost"]
+            }
+            order_recommendations.append(calculated_recommendations)
+
+
+        else:
+            print(f"No order needed for {product['name']}")
+
+
+    output_path = Path(__file__).parent / "order_recommendations.csv"
+    export_recommendations(output_path, order_recommendations)
+
+    num_recommendations = len(order_recommendations)
+    print(f"{num_recommendations} recommendations exported.")
+    print(f"Output file saved to: {output_path}")
+
+
+    # print total units and total costs, as well as budget checking
+    print(f"Total units to order: {total_order_units}")
+    print(f"Total cost of order: ${total_order_costs:.2f}")
+
+    if total_order_costs > total_budget:
+        print(f"Warning: Total order cost exceeds budget! By ${total_order_costs - total_budget:.2f}")
     else:
-        print(f"No order needed for {product['name']}")
+        print(f"Total order cost is within budget. Remaining budget: ${total_budget - total_order_costs:.2f}")
 
 
-output_path = Path(__file__).parent / "order_recommendations.csv"
-export_recommendations(output_path, order_recommendations)
-
-num_recommendations = len(order_recommendations)
-print(f"{num_recommendations} recommendations exported.")
-print(f"Output file saved to: {output_path}")
-
-
-# print total units and total costs, as well as budget checking
-print(f"Total units to order: {total_order_units}")
-print(f"Total cost of order: ${total_order_costs:.2f}")
-
-if total_order_costs > total_budget:
-    print(f"Warning: Total order cost exceeds budget! By ${total_order_costs - total_budget:.2f}")
-else:
-    print(f"Total order cost is within budget. Remaining budget: ${total_budget - total_order_costs:.2f}")
-
+if __name__ == "__main__":
+    main()
 
 # NEXT SESSION:
-# Installing and using git, and saving my first working commit
-# Onwards to week 2 stuff of this coding bootcamp!
+
