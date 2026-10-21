@@ -109,6 +109,11 @@ for product in products:
 output_path = Path(__file__).parent / "order_recommendations.csv"
 export_recommendations(output_path, order_recommendations)
 
+num_recommendations = len(order_recommendations)
+print(f"{num_recommendations} recommendations exported.")
+print(f"Output file saved to: {output_path}")
+
+
 # print total units and total costs, as well as budget checking
 print(f"Total units to order: {total_order_units}")
 print(f"Total cost of order: ${total_order_costs:.2f}")
