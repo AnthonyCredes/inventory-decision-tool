@@ -1,0 +1,5 @@
+name, current_stock, target_stock, unit_cost
+Notebook, 5, 20, 2
+Pencil, 4, 15, 0.75
+Eraser, 6, 100, 0.40
+Calculator, 3, 8, 10

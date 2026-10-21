@@ -1,0 +1,9 @@
+# Local Visual Studio settings
+.vs/
+
+# Generated Python files
+__pycache__/
+*.pyc
+
+# Generated report
+order_recommendations.csv
