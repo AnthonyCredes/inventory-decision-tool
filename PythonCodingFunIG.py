@@ -8,7 +8,7 @@ def parse_stock(row, field_name):
         particular_stock = int(row[field_name])
     except ValueError as error:
         raise ValueError(
-            f"{row['name']} must be a whole number; received {row[field_name]!r}."
+            f"{row['name']}: {field_name} must be a whole number; received {row[field_name]!r}."
         ) from error
     return particular_stock
 #------------------------------------------------------------------------------------------
@@ -17,7 +17,7 @@ def parse_unit_cost(row):
         particular_cost = float(row["unit_cost"])
     except ValueError as error:
         raise ValueError(
-            f"{row['name']}'s unit cost must be a number; received {row["unit_cost"]!r}."
+            f"{row['name']}: unit cost must be a number; received {row["unit_cost"]!r}."
         ) from error
     return particular_cost
 #------------------------------------------------------------------------------------------
