@@ -78,7 +78,6 @@ def export_recommendations(output_path, order_recommendations):
 def main():
 
 
-
     inventory_path = Path(__file__).parent / "inventory.csv"
     products = load_inventory(inventory_path)
 
@@ -131,4 +130,5 @@ if __name__ == "__main__":
     main()
 
 # NEXT SESSION:
-
+# make sure parser errors identify both the product and field, plus unit-cost parsing
+# Github set up
