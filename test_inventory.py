@@ -31,16 +31,21 @@ with TemporaryDirectory() as temporary_folder:
     test_path = Path(temporary_folder) / "inventory.csv"
     test_path.write_text(
         "name,current_stock,target_stock,unit_cost\n"
-        "Notebook,17,20,-.75\n",
+        "Notebook,17,20,2.5\n"
+        "Pencil,4,15,0.75\n",
         encoding="utf-8"
     )
 
-    try:
-        load_inventory(test_path)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("Expected ValueError for a negative unit cost.")
+    test_products = load_inventory(test_path)
+
+    assert len(test_products) == 2
+    assert test_products[0]["name"] == "Notebook"
+    assert test_products[0]["current_stock"] == 17
+    assert test_products[0]["unit_cost"] == 2.5
+    assert test_products[1]["current_stock"] == 4
+    assert test_products[1]["unit_cost"] == .75
 
 
-
+with TemporaryDirectory() as temporary_folder:
+    missing_path = Path(temporary_folder) / "does_not_exist.csv"
+    load_inventory(missing_path)

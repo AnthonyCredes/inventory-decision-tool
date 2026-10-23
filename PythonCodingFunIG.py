@@ -27,6 +27,13 @@ def load_inventory(inventory_path):
     with inventory_path.open(newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file, skipinitialspace=True)
 
+        required_columns =  ["name", "current_stock", "target_stock", "unit_cost"]
+        actual_columns = reader.fieldnames or []
+
+        for column in required_columns:
+            if column not in actual_columns:
+                raise ValueError(f"missing required column: {column}")
+
         for row in reader:
             # goes through each row in the CSV file and collects product info
             current_stock = parse_stock(row, "current_stock")
@@ -127,8 +134,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try: 
+        main()
+    except (ValueError, FileNotFoundError) as error:
+        print(f"Inventory processing failed: {error}")
+        raise SystemExit(1)
 
 # NEXT SESSION:
-# make sure parser errors identify both the product and field, plus unit-cost parsing
-# Github set up
+# Debugger practice, running the program and tests from powershell, and python environment basics
