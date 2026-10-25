@@ -1,6 +1,7 @@
 
 from pathlib import Path
 import csv
+import math
 
 #------------------------------------------------------------------------------------------
 def parse_stock(row, field_name):
@@ -36,9 +37,26 @@ def load_inventory(inventory_path):
 
         for row in reader:
             # goes through each row in the CSV file and collects product info
+
+            if None in row:
+                raise ValueError(
+                    f"CSV record ending at line {reader.line_num} has extra fields." 
+                )
+
+            if None in row.values():
+                raise ValueError(
+                    f"CSV record ending at line {reader.line_num} has missing fields."
+                )
+
+
             current_stock = parse_stock(row, "current_stock")
             target_stock = parse_stock(row, "target_stock")
             unit_cost = parse_unit_cost(row)
+
+            if not math.isfinite(unit_cost):
+                raise ValueError(
+                    f"{row['name']}: unit cost must be finite."
+                )
 
             product = {
                 "name" : row["name"],
