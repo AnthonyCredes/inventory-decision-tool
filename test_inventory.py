@@ -48,4 +48,11 @@ with TemporaryDirectory() as temporary_folder:
 
 with TemporaryDirectory() as temporary_folder:
     missing_path = Path(temporary_folder) / "does_not_exist.csv"
-    load_inventory(missing_path)
+
+    try:
+        load_inventory(missing_path)
+    except FileNotFoundError:
+        pass
+    else:
+        raise AssertionError("Expected FileNotFoundError for a missing CSV")
+
