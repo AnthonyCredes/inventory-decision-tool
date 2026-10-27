@@ -1,0 +1,10 @@
+date,name,units_sold,unit_price
+2026-10-01,Notebook,3,4.00
+2026-10-01,Pencil,10,1.50
+2026-10-01,Eraser,4,1.00
+2026-10-02,Notebook,5,4.00
+2026-10-02,Pencil,6,1.50
+2026-10-02,Eraser,2,1.00
+2026-10-03,Notebook,2,4.00
+2026-10-03,Pencil,8,1.50
+2026-10-03,Eraser,5,1.00
