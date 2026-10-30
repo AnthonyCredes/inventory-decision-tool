@@ -10,3 +10,13 @@ order_recommendations.csv
 
 # Project virtual environment
 .venv/
+
+#sales practicing cleaning
+sales_cleaned.csv
+sales_needing_review.csv
+sales_practice.db
+
+#outputed visuals
+product_unit_sales.png
+daily_revenue.png
+

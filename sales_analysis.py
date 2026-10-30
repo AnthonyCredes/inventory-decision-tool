@@ -50,12 +50,17 @@ print(sales.isna().sum())
 
 fig, ax = plt.subplots()
 
-ax.bar(units_by_product.index, units_by_product.values)
+bars = ax.bar(units_by_product.index, units_by_product.values)
+ax.bar_label(bars, fmt="%.0f", padding=3)
+ax.margins(y=0.15)
+
 ax.set_title("Unit sales by product - practice data")
 ax.set_xlabel("Product")
 ax.set_ylabel("Units Sold")
 
 fig.tight_layout()
+bar_chart_path = Path(__file__).parent / "product_unit_sales.png"
+fig.savefig(bar_chart_path, dpi=150, bbox_inches="tight")
 
 fig_daily, ax_daily = plt.subplots()
 
@@ -69,8 +74,12 @@ ax_daily.set_title("Daily revenue - practice data")
 ax_daily.set_xlabel("Date")
 ax_daily.set_ylabel("Revenue($)")
 ax_daily.set_ylim(bottom=0)
+ax_daily.set_ylim(top=revenue_by_day.max() * 1.15)
 
 fig_daily.autofmt_xdate()
+ax_daily.grid(axis="y", alpha=0.3)
 fig_daily.tight_layout()
+daily_chart_path = Path(__file__).parent / "daily_revenue.png"
+fig_daily.savefig(daily_chart_path, dpi=150, bbox_inches="tight")
 
 plt.show()

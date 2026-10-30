@@ -159,4 +159,5 @@ if __name__ == "__main__":
         raise SystemExit(1)
 
 # NEXT SESSION:
-# Debugger practice, running the program and tests from powershell, and python environment basics
+# start week 4! Lets gooooooooooooooooooo
+#

@@ -45,9 +45,37 @@ Run the tests:
 Alternatively, open the project in Visual Studio, select the desired
 startup file, and choose Debug → Start Without Debugging.
 
+Install the project dependencies:
+
+```powershell
+.\.venv/Scripts/python.exe -m pip install -r requirements.txt
+```
+
+Development environment: Python 3.14.4 on Windows.
+
 ## Limitations
 
 The budget is set in main() in PythonCodingFunIG.py.
 The program checks affordability but does not choose an affordable
 combination of purchases when the full order exceeds the budget.
 Fixed stock targets are inputs, not estimates based on demand.
+
+## Practice analysis scripts
+
+Run these commands from the project folder after setting up the
+virtual environment and installing requirements.txt:
+
+```powershell
+.\.venv\Scripts\python.exe sales_analysis.py
+.\.venv\Scripts\python.exe sales_cleaning.py
+.\.venv\Scripts\python.exe numpy_practice.py
+.\.venv\Scripts\python.exe sql_practice.py
+```
+
+- sales_analysis.py summarizes complete practice sales data and exports charts.
+- sales_cleaning.py separates usable records from records needing review.
+- numpy_practice.py demonstrates numerical demand and stock scenarios.
+- sql_practice.py rebuilds a practice SQLite database and queries sales revenue.
+
+Findings and limitations are documented in analysis_notes.md.
+All current sales datasets are synthetic practice data.
