@@ -20,3 +20,5 @@ sales_practice.db
 product_unit_sales.png
 daily_revenue.png
 
+#Downloaded source data; provenance is documented in dataset_notes.md
+data/raw/
