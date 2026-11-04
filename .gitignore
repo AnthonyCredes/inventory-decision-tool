@@ -22,3 +22,6 @@ daily_revenue.png
 
 #Downloaded source data; provenance is documented in dataset_notes.md
 data/raw/
+
+# Reproducible intermediate datasets
+data/working/
