@@ -159,5 +159,5 @@ if __name__ == "__main__":
         raise SystemExit(1)
 
 # NEXT SESSION:
-# start week 4! Lets gooooooooooooooooooo
-#
+# Inspect candidate products for large purchases and cancellations.
+# Confirm product selection and prepare daily sales histories.

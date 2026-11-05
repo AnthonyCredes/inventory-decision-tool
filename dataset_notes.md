@@ -30,3 +30,24 @@ The final date may be incomplete.
 Purchase costs, starting inventory, and delivery times require explicit
 scenario assumptions. Selling prices are not purchasing costs.
 
+## Learning and Evaluation periods
+Learning: January 1-June 30, 2011.
+Evaluation: July 1-31, 2011.
+
+Learning-period selection removed, in order:
+- 3,766 cancellation rows.
+- 688 additional nonpositive-quanity rows.
+- 517 additional nonpositive-price rows.
+- 198,451 candidate positive-sales rows remaining.
+
+## Cancellation finding
+Product 23166 has a positive entry of 74,215 units followed
+16 minutes later by an exact negative reversal for the same customer.
+Removing cancellation rows alone retained the original positive entry
+and inflated this products's apparent sales.
+
+Exclude product 23166 from the initial baseline.
+Remaining positive records are not guaranteed fulfilled demand.
+
+Products 85099B and 85123A are provisional candidates.
+They still require inspection for concentrated purchases and reversals.

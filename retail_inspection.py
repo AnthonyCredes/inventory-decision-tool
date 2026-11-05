@@ -1,5 +1,8 @@
 from pathlib import Path
+from PythonCodingFunIG import calculate_order
+from inventory_simulation import simulate_inventory
 import pandas as pd
+import math
 
 raw_folder = Path(__file__).parent / "data" / "raw"
 data_path = raw_folder / "Online Retail.xlsx"
@@ -122,3 +125,127 @@ candidate_learning_sales.to_csv(
 )
 
 print("Candidate learning rows saved:", len(candidate_learning_sales))
+
+
+for product_code in candidate_codes:
+    product_sales = learning_sales[
+        learning_sales["StockCode"] == product_code
+    ]
+
+    total_units = product_sales["Quantity"].sum()
+    largest_quantity = product_sales["Quantity"].max()
+    largest_share = largest_quantity / total_units
+
+    print(f"\nProduct: {product_code}")
+    print(f"Total recorded positive units: {total_units}")
+    print(f"Largest single row: {largest_quantity}")
+    print(f"Share from largest row: {largest_share:.1%}")
+
+    print(
+        product_sales.sort_values("Quantity", ascending=False)
+        .head(3)
+        .to_string(index=False)
+    )
+
+for product_code in candidate_codes:
+    negative_records = learning_records[
+        (learning_records["StockCode"] == product_code)
+        & (learning_records["Quantity"] < 0)        
+    ]
+
+    print(f"\nNegative records for {product_code}: ")
+    print("Row count:", len(negative_records))
+    print("Recorded negative units:", negative_records["Quantity"].sum())
+
+    print(
+        negative_records.sort_values("Quantity")
+        .head(3)
+        .to_string(index=False)
+    )
+
+customer_product_history = learning_records[
+    (learning_records["StockCode"] == "85123A")
+    & (learning_records["CustomerID"] == 15749)
+].sort_values("InvoiceDate")
+
+print(customer_product_history.to_string(index=False))
+
+
+bag_sales = learning_sales[
+    learning_sales["StockCode"] == "85099B"
+].copy()
+
+bag_sales["date"] = bag_sales["InvoiceDate"].dt.normalize()
+
+daily_bag_sales = bag_sales.groupby("date")["Quantity"].sum()
+learning_days = pd.date_range(
+    start=learning_start,
+    end=evaluation_start,
+    freq="D",
+    inclusive="left"
+)
+
+daily_bag_sales = daily_bag_sales.reindex(learning_days, fill_value=0)
+average_daily_sales = daily_bag_sales.mean()
+
+print("Learning calendar days:", len(daily_bag_sales))
+print("Total recorded positive units:", daily_bag_sales.sum())
+print(f"Average daily recorded sales: {average_daily_sales:.2f}")
+
+coverage_days = 7
+average_weekly_sales = average_daily_sales * coverage_days
+target_stock = math.ceil(average_weekly_sales)
+print("Seven-day stock target:", target_stock)
+
+current_stock = 900
+recommended_order_units = calculate_order(current_stock, target_stock)
+print("Suggested order for stock to reach target:", recommended_order_units)
+
+july_bag_sales = evaluation_records[
+    (evaluation_records["StockCode"] == "85099B")
+    & (~evaluation_records["InvoiceNo"].str.upper().str.startswith("C", na=False))
+    & (evaluation_records["Quantity"] > 0)
+    & (evaluation_records["UnitPrice"] > 0)
+].copy()
+
+july_bag_sales["date"] = july_bag_sales["InvoiceDate"].dt.normalize()
+
+evaluation_days = pd.date_range(
+    start=evaluation_start,
+    end=evaluation_end,
+    freq="D",
+    inclusive="left"
+)
+
+daily_july_sales = (
+    july_bag_sales.groupby("date")["Quantity"].sum()
+    .reindex(evaluation_days, fill_value=0)
+)
+
+july_results = simulate_inventory(
+    daily_july_sales,
+    starting_stock=300,
+    target_stock=target_stock
+)
+
+july_report = pd.DataFrame(july_results, index=evaluation_days)
+july_report.index.name = "date"
+
+assert july_report["closing_stock"].iloc[-1] == (
+    july_report["opening_stock"].iloc[0]
+    + july_report["ordered_units"].sum() 
+    - july_report["fulfilled"].sum()
+)
+
+print(july_report.to_string())
+
+print("\nJuly simulation summary")
+print("Total simulated demand:", july_report["demand"].sum())
+print("Total fulfilled:", july_report["fulfilled"].sum())
+print("Total shortage:", july_report["shortage"].sum())
+print("Total ordered:", july_report["ordered_units"].sum())
+
+print(
+    f"Average end-of-day stock: "
+    f"{july_report['closing_stock'].mean():.2f}"
+)
