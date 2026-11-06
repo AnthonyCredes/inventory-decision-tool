@@ -1,26 +1,12 @@
 from pathlib import Path
 from PythonCodingFunIG import calculate_order
 from inventory_simulation import simulate_inventory
+from retail_data import load_retail, prepare_daily_sales
 import pandas as pd
 import math
 
-raw_folder = Path(__file__).parent / "data" / "raw"
-data_path = raw_folder / "Online Retail.xlsx"
-cache_path = raw_folder / "online_retail_cache.pkl"
-
-if cache_path.exists():
-    print("Loading cached data...")
-    retail = pd.read_pickle(cache_path)
-else:
-    print("Loading Excel workbook...")
-    retail = pd.read_excel(
-        data_path,
-        engine = "openpyxl",
-        dtype={"InvoiceNo": "string", "StockCode" : "string"}
-    )
-    retail.to_pickle(cache_path)
-
-print("Loading workbook...")
+project_folder = Path(__file__).parent
+retail = load_retail(project_folder)
 
 print("Rows and columns:", retail.shape)
 print(retail.head().to_string(index=False))
@@ -249,3 +235,60 @@ print(
     f"Average end-of-day stock: "
     f"{july_report['closing_stock'].mean():.2f}"
 )
+
+coverage_options = [1, 2, 7]
+policy_comparisons = []
+
+for coverage_days in coverage_options:
+    policy_target = math.ceil(average_daily_sales * coverage_days)
+    
+    policy_results = simulate_inventory(
+        daily_july_sales,
+        starting_stock=300,
+        target_stock=policy_target
+    )
+
+    policy_report = pd.DataFrame(policy_results)
+
+    policy_summary = {
+        "coverage_days" : coverage_days,
+        "target_stock" : policy_target,
+        "total_shortage" : policy_report["shortage"].sum(),
+        "total_fulfilled" : policy_report["fulfilled"].sum(),
+        "average_closing_stock" : policy_report["closing_stock"].mean(),
+        "fulfillment_rate" : (
+            policy_report["fulfilled"].sum()
+            / policy_report["demand"].sum()
+         )
+    }
+
+    policy_comparisons.append(policy_summary)
+
+comparison_table = pd.DataFrame(policy_comparisons)
+print(comparison_table.to_string(index=False))
+
+comparison_path = working_folder / "policy_comparison.csv"
+comparison_table.to_csv(comparison_path, index=False)
+
+print(f"Policy comparison saved to: {comparison_path}")
+
+prepared_learning_sales = prepare_daily_sales(
+    retail, "85099B", learning_start, evaluation_start
+)
+
+prepared_july_sales = prepare_daily_sales(
+    retail, "85099B", evaluation_start, evaluation_end
+)
+
+prepared_learning_sales.index.name = daily_bag_sales.index.name
+prepared_july_sales.index.name = daily_july_sales.index.name
+
+pd.testing.assert_series_equal(
+    prepared_learning_sales, daily_bag_sales
+)
+
+pd.testing.assert_series_equal(
+    prepared_july_sales, daily_july_sales
+)
+
+print("Daily_sales refactor matches both or original series.")

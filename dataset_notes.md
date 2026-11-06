@@ -51,3 +51,23 @@ Remaining positive records are not guaranteed fulfilled demand.
 
 Products 85099B and 85123A are provisional candidates.
 They still require inspection for concentrated purchases and reversals.
+
+## Initial inventory simulation
+
+Product: 85099B, Jumbo Bag Red Retrospot.
+Targets use January-June average daily recorded positive sales.
+July is now a development period because we compare policies using it.
+
+Assumptions:
+- Starting stock is 300 units.
+- Orders restore stock toward the target every morning
+- Orders arrive immediately, before daily demand.
+- There are no purchasing-budget or supplier-capacity constraints.
+- Unfulfilled demand is lost rather than carried forward.
+- Recorded positive sales are used as a demand proxy.
+- Dates without qualifying records contribute zero recorded sales.
+
+Compared coverage settings: 1, 2, and 7 days.
+Larger targets reduced shortages but increased average closing stock.
+No best policy is established without service requirements or cost assumptions.
+

@@ -79,3 +79,41 @@ virtual environment and installing requirements.txt:
 
 Findings and limitations are documented in analysis_notes.md.
 All current sales datasets are synthetic practice data.
+
+## Real-data inventory baseline
+
+From the project folder, run:
+
+```powershell
+.\.venv\Scripts\python.exe run_baseline.py
+```
+
+Requires the UCI workbook at:
+data/raw/Online Retail.xlsx
+
+The first run creates a local cache. If the workbook changes,
+delete data/raw/online_retail_cache.pkl before rerunning.
+
+The workflow:
+- Prepares daily recorded positive sales for product 85099B
+- Calculates stock targets using January-June 2011.
+- Compares 1-, 2-, and 7-day coverage settings using July 2011.
+- Exports data/working/policy_comparison.csv.
+
+July is a development comparison period, not an untouched final test.
+
+Simulation assumptions:
+- Starting stock: 300 units.
+- Daily replenishment with immediate arrival before demand.
+- Unlimited purchasing capacity; no budget constraint.
+- Unfulfilled demand is lost.
+- Recorded positive sales are a demand proxy, not verified true demand.
+- Dates without qualifying reocrds contribute zero recorded sales.
+
+Run the simulation checks:
+
+```powershell
+.\.venv\Scripts\python.exe test_simulation.py
+```
+
+See dataset_notes.md for provenance and data limitations.
