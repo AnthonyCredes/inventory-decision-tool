@@ -28,7 +28,20 @@ def allocate_purchases(budget, gap_a, gap_b):
         "B": int(round(pulp.value(units_b)))
     }
 
+
+def allocate_cheaper_first(budget, gap_a, gap_b):
+        """Buy B first, then A, within the budget and stock gaps."""
+        units_b = min(gap_b, budget // 2)
+        remaining_budget = budget - units_b * 2
+        units_a = min(gap_a, remaining_budget // 3)
+
+        # Calculate remaining budget
+        # Calculate affordable A units, capped by gap_a
+
+        return {"A" : units_a, "B" : units_b}
+
 if __name__ == "__main__":
     print(allocate_purchases(budget=12, gap_a=4, gap_b=6))
     print(allocate_purchases(budget=12, gap_a=1, gap_b=6))
+    print("Cheaper-first:", allocate_cheaper_first(12, 3, 4))
 
