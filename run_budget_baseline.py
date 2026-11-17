@@ -60,7 +60,8 @@ def main():
             purchasing_policy=policy_function,
             starting_stock=starting_stock,
             targets=targets,
-            daily_budget=daily_budget
+            daily_budget=daily_budget,
+            lead_time_days=1
         )
 
         assert len(results) == len(daily_demands)
@@ -71,7 +72,7 @@ def main():
             for product in product_codes:
                 assert (
                     result["opening_stock"][product]
-                    + result["purchases"][product]
+                    + result["received"][product]
                     == result["fulfilled"][product]
                     + result["closing_stock"][product]
                 )
@@ -81,6 +82,35 @@ def main():
                     + result["shortages"][product]
                 )
 
+        for product in product_codes:
+            purchased_units = 0
+            fulfilled_units = 0
+
+            for result in results:
+                purchased_units += result["received"][product]
+                fulfilled_units += result["fulfilled"][product]
+
+            assert (
+                starting_stock[product]
+                + purchased_units
+                - fulfilled_units
+                == results[-1]["closing_stock"][product]
+            )
+
+
+        for product in product_codes:
+            purchased_units = 0
+            received_units = 0
+
+            for result in results:
+                purchased_units += result["purchases"][product]
+                received_units += result["received"][product]
+
+            assert (
+                purchased_units
+                == received_units + results[-1]["on_order"][product]
+            )
+
         summary = summarize_policy(results)
         summary["policy"] = policy_name
         comparison_rows.append(summary)
@@ -89,12 +119,12 @@ def main():
         
     output_folder = project_folder / "data" / "working"
     output_folder.mkdir(parents=True, exist_ok=True)
-    output_path = output_folder / "real_budget_policy_comparison.csv"
+    output_path = output_folder / "real_budget_policy_comparison_delay1.csv"
 
     comparison.to_csv(output_path)
 
     print("\nReal-sales scenario comparison:")
-    print(comparison.to_string())
+    print(comparison.T.to_string())
     print(f"Saved to: {output_path}")
 
 
