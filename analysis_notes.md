@@ -72,3 +72,23 @@ Product 21212 received the standard filters but has not received
 the same detailed transaction investigation as product 85099B.
 These are scenario results, not demonstrated retailer outcomes.
 
+## July sensitivity and August evaluation
+
+In July, with optimized purchasing and a two-day delivery delay, 
+raising the daily budget from $300 to $400 reduced total shortage from 3,191 to 3,033 units:
+158 fewer units short. Under the same policy and delay, 
+the earlier increase from $200 to $300 reduced shortage by 528 units. 
+The second budget increase helped less than the first.
+
+For August, I’ll compare optimized and cheaper-first purchasing 
+at a daily budget of $300 and a one-day delivery delay. 
+Both start August 1 with 100 units of each product and nothing on order. 
+I’ll keep the two-day stock targets calculated from January–June, unit costs, 
+and priority weights unchanged. I’ll compare weighted shortage first and report 
+total units short alongside it.
+
+August repeated July's tradeoff. With a daily budget of 300 and a one-day
+delivery delay, optimized purchasing had 1,761 fewer weighted shortage
+points than cheaper-first, but left 223 more units short overall. It
+protected more of the higher-priority product A.
+
