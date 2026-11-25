@@ -1,19 +1,37 @@
 from pathlib import Path
 import math
 import pandas as pd
+import argparse
 
 from retail_data import load_retail, prepare_daily_sales
 from budget_simulation import simulate_budget_inventory, summarize_policy
 from purchasing import allocate_purchases, allocate_cheaper_first
 
-def main():
+def main(scenario):
     project_folder = Path(__file__).parent
     retail = load_retail(project_folder)
 
     learning_start = pd.Timestamp("2011-01-01")
     learning_end = pd.Timestamp("2011-07-01")
-    evaluation_start = pd.Timestamp("2011-08-01")
-    evaluation_end = pd.Timestamp("2011-09-01")
+    output_folder = project_folder / "data" / "working"
+    output_folder.mkdir(parents=True, exist_ok=True)
+
+    if scenario == "july":
+        evaluation_start = pd.Timestamp("2011-07-01")
+        evaluation_end = pd.Timestamp("2011-08-01")
+        budget_options = [200, 300, 400]
+        delay_options = [0, 1, 2]
+        output_path = output_folder / "july_budget_evaluation.csv"
+
+    elif scenario == "august":
+        evaluation_start = pd.Timestamp("2011-08-01")
+        evaluation_end = pd.Timestamp("2011-09-01")
+        budget_options = [300]
+        delay_options = [1]
+        output_path = output_folder / "august_budget_evaluation.csv"
+    
+
+    
 
 
     product_codes = {"A": "85099B", "B": "21212"}
@@ -42,13 +60,11 @@ def main():
 
     print("Product mapping:", product_codes)
     print("Two-day targets:", targets)
-    print("August evaluation days:", len(daily_demands))
+    print(f"{scenario.title()} evaluation days:", len(daily_demands))
     print("First three days:", daily_demands[:3])
 
     # Hypothetical operating settings, not retailer observations.
     starting_stock = {"A": 100, "B": 100}
-    budget_options = [300]
-    delay_options = [1]
 
     policies = {
         "optimized_purchasing" : allocate_purchases,
@@ -126,12 +142,10 @@ def main():
         ["daily_budget", "lead_time_days", "policy"]
     )
 
-    assert len(comparison) == 2
+    assert len(comparison) == len(budget_options) * len(delay_options) * len(policies)
     assert comparison.index.is_unique
         
-    output_folder = project_folder / "data" / "working"
-    output_folder.mkdir(parents=True, exist_ok=True)
-    output_path = output_folder / "august_budget_evaluation.csv"
+
 
     comparison.to_csv(output_path)
 
@@ -143,4 +157,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Compare inventory purchasing policies.")
+    parser.add_argument("--scenario", choices=["july", "august"], required=True)
+    args = parser.parse_args()
+    main(args.scenario)
