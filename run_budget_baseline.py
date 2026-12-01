@@ -21,7 +21,7 @@ def main(scenario):
         evaluation_end = pd.Timestamp("2011-08-01")
         budget_options = [200, 300, 400]
         delay_options = [0, 1, 2]
-        output_path = output_folder / "july_budget_evaluation.csv"
+        output_path = output_folder / "july_budget_scenarios.csv"
 
     elif scenario == "august":
         evaluation_start = pd.Timestamp("2011-08-01")
