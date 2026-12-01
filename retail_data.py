@@ -15,7 +15,7 @@ def load_retail(project_folder):
     retail = pd.read_excel(
         data_path,
         engine="openpyxl",
-        dtype={"InviceNo": "string", "StockCode": "string"}
+        dtype={"InvoiceNo": "string", "StockCode": "string"}
     )
     retail.to_pickle(cache_path)
 
