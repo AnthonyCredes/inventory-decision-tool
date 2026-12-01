@@ -43,6 +43,8 @@ Product A is the Jumbo Bag Red Retrospot (`85099B`); product B is the Pack of 72
 
 In July, with a one-day delivery delay, optimized purchasing reduced weighted shortage relative to cheaper-first by **2,126 points** at a daily budget of 200. At a budget of 400, the gap narrowed to **318 points**.
 
+![July weighted shortage by daily budget for both purchasing policies](docs/july_weighted_shortage.png)
+
 In August, with the budget and delay fixed before evaluation:
 
 | Policy | Total spend | Total units short | Weighted shortage points |
